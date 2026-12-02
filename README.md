@@ -4,7 +4,7 @@
 
 `accesibility-street/11` 모델을 Roboflow Serverless API로 호출하여 `yolov11/example.mp4`의 모든 프레임을 처리합니다.
 영상 프레임은 Roboflow 서비스로 전송되며, API key는 요청 헤더로 전달합니다.
-동영상 파일은 용량이 크므로 Git 추적에서 제외합니다. 입력 영상은 로컬의 `yolov11/example.mp4`에 별도로 배치하세요.
+동영상 파일은 용량이 크므로 Git 추적에서 제외합니다. 입력 영상은 로컬의 `yolov11/example.mp4`에 별도로 배치해야합니다.
 
 ```powershell
 python -m pip install -r requirements-roboflow.txt
@@ -23,7 +23,7 @@ API에 전송할 프레임은 긴 변이 최대 960픽셀이 되도록 축소하
 
 검출 결과는 `output/roboflow/accesibility-street-v11/predictions.jsonl`에 프레임별로 저장됩니다.
 같은 입력과 설정으로 명령을 다시 실행하면 저장된 프레임은 재요청하지 않습니다.
-모델, 입력 파일, 임계값 또는 전송 크기가 달라지면 별도의 `--cache-dir`를 지정해야 합니다.
+모델, 입력 파일, 임계값 또는 전송 크기가 달라지면 별도의 `--cache-dir`를 지정해야합니다.
 추론이 완료된 캐시로 영상만 다시 생성하려면 다음 명령을 사용합니다.
 
 ```powershell
@@ -91,7 +91,6 @@ HTML은 Leaflet과 OpenStreetMap을 사용하며, 지도 구성 요소와 배경
 HTML 파일을 더블 클릭하지 말고 아래의 로컬 웹 서버 명령으로 여세요. `file://`로 열면 배경 지도 요청에 출처 정보가 없어 OpenStreetMap에서 403으로 차단할 수 있습니다. [지도 서비스 정책](https://operations.osmfoundation.org/policies/tiles/)에 따라 HTTP 주소로 열도록 구성했습니다.
 웹페이지와 시각화의 인터페이스 언어는 영어이며, 이 README의 설명은 한국어로 제공합니다.
 
-연세대학교 국제캠퍼스(송도) 모의 테스트는 다음 명령으로 실행합니다.
 
 ```powershell
 python -m scripts.test_grid --yonsei-demo
